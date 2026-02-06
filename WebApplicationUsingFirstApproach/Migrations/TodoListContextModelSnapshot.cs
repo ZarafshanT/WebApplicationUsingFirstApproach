@@ -29,6 +29,9 @@ namespace WebApplicationUsingFirstApproach.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsComplete")
                         .HasColumnType("bit");
 
@@ -37,7 +40,7 @@ namespace WebApplicationUsingFirstApproach.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TodoItems");
+                    b.ToTable("TodoItems", (string)null);
                 });
 #pragma warning restore 612, 618
         }
